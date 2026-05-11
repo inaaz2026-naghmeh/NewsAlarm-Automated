@@ -1,0 +1,11 @@
+# n8n environment files
+.env
+auth.json
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/

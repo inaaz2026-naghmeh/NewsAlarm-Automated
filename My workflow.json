@@ -1,0 +1,121 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8cad9de4-e4ed-4c6f-9a8e-a40f7c27a2a0",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://hn.algolia.com/api/v1/search?query=automation&tags=story",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a6c872aa-7e39-4886-b27d-73c1c90cb834",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "maxItems": 3
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "7d7e40a9-2e1e-473c-ad1f-a5a96d42d175",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "chatId": "349004806",
+        "text": "=Title: {{$json[\"title\"]}}  URL: {{$json[\"url\"]}}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        624,
+        0
+      ],
+      "id": "60258447-95a2-407e-9e55-203e49c02f12",
+      "name": "Send a text message",
+      "webhookId": "9040dfc2-c1b0-42b1-8b9d-705352485197",
+      "credentials": {
+        "telegramApi": {
+          "id": "tiICC3aG6Iuaxt5X",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "980578c1-d286-4b89-9b24-4dcc9c0c627d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "409213c49b4657178dd3919316a59a281523381e15299060f0dd0f3a4fef3395"
+  },
+  "id": "nZ9CY4MsrHglOCKC",
+  "tags": []
+}
